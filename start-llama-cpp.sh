@@ -5,6 +5,7 @@ llama serve --list-devices
 # https://huggingface.co/bartowski/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-Q4_K_M.gguf
 # https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf
 # ctx 131072
+# -ub 128
  llama serve -dev CUDA0 \
   -m /home/alex/models/Unsloth-Qwen3.8-27B-UD-Q4_K_XL.gguf \
   --mmproj /home/alex/models/Unsloth-mmproj-BF16.gguf \
