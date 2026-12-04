@@ -7,9 +7,8 @@ exec llama serve \
   -m "${MODEL_PATH}" \
   --alias "Qwen4-35B-A3B-UD-Q4_K_XL" \
   -ngl 99 \
-  --load-mode mmap \
-  --lazy-mode on \
-  -ot "per_layer_token_embd=CPU,blk\.(3[6-9])\.ffn_.*_exps=CPU" \
+  --load-mode none \
+  -ot "per_layer_token_embd=CPU,blk\.(3[4-9])\.ffn_.*_exps=CPU" \
   --spec-type draft-mtp \
   --spec-draft-n-max 3 \
   --parallel 1 \
@@ -18,7 +17,7 @@ exec llama serve \
   --jinja \
   -c 131072 \
   -b 4096 \
-  -ub 2048 \
+  -ub 1024 \
   -ctk q8_0 \
   -ctv q8_0 \
   --temp 1.0 \
@@ -27,5 +26,3 @@ exec llama serve \
   --min-p 0.0 \
   --host 0.0.0.0 \
   --port 8080
-EOF
-
