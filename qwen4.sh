@@ -25,5 +25,5 @@ exec llama serve \
   --top-k 20 \
   --min-p 0.0 \
   --host 0.0.0.0 \
- --threads 8 \
+  --threads 8 \
   --port 8080
