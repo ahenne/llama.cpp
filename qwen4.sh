@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MODEL_PATH="${HOME}/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"
-
+# -ot per_layer_token_embd=CPU wenn kompletter MoE-Backbone + MTP auf der RTX 3090, nur die Engram-Tabelle per_layer_token_embd im 64-GB-RAM
 exec llama serve \
   -m "${MODEL_PATH}" \
   --alias "Qwen4-35B-A3B-UD-Q4_K_XL" \
@@ -25,4 +25,5 @@ exec llama serve \
   --top-k 20 \
   --min-p 0.0 \
   --host 0.0.0.0 \
+ --threads 8 \
   --port 8080
