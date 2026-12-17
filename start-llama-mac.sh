@@ -1,0 +1,17 @@
+llama serve \
+  -m models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  -ngl 99 \
+  -c 131072 \
+  -np 1 \
+  --cache-type-k q8_0 \
+  --cache-type-v q8_0 \
+  -fa on \
+  --jinja \
+  --spec-type draft-mtp \
+  --spec-draft-n-max 2 \
+  --temp 1.0 \
+  --top-p 0.95 \
+  --top-k 20 \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --metrics
